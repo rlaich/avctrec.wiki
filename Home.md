@@ -1,9 +1,9 @@
 Welcome to the avctrec wiki!
 
-# Ubuntu Server
+## Ubuntu Server
   - [[Configure after install Ubuntu Server]]
 
-# Docker
+## Docker
   - [[Docker install]]
   - [[Run docker by docker compose]]
   - [[Docker build image]]
