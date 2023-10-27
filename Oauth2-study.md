@@ -100,7 +100,7 @@ openssl dgst -sha256 -verify pubkey.pem -signature sign.sha256 tmp_data
       - To run fakebackend 
     - Run fake backend need disabled OauthHandler.
 
-## Lenovo test note
+## Work test note
 - Schema : AccountService.v1_10_0.json
   - Mode : 
     - Schema defined : Discover mode/Offline mode
@@ -161,5 +161,4 @@ openssl ec -in key.pem -pubout > pubkey.pem
 2. [RFC-7519 JSON Web Token](https://www.rfc-editor.org/rfc/rfc7519)
 3. [RFC-7517 JSON Web Key](https://www.rfc-editor.org/rfc/rfc7517)
 4. [JWK object](https://www.ietf.org/archive/id/draft-jones-json-web-key-00.html#rfc.section.4) 
-5. [Z51 RD UT](https://ghe.int.vertivco.com/ETA/StingrayZ51/pull/2257) 
-6. [DSP0266 Redfish (Test version: 1.15.0)](https://www.dmtf.org/dsp/DSP0266)
+5. [DSP0266 Redfish (Test version: 1.15.0)](https://www.dmtf.org/dsp/DSP0266)
