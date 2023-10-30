@@ -12,3 +12,12 @@ Welcome to the avctrec wiki!
 
 ## Oauth2
   - [[Oauth2 study]]
+
+## Setup servers
+  - [[NTP]]
+  - [[OpenLDAP with TLS]]
+  - [[Oracle Unified Directory]]
+  - [[Setup LDAP - AD Forest]]
+  - [[PXEBoot]]
+  - [[Multi version OpenSSL]]
+  - [[OpenSLP]]
