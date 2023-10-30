@@ -1,4 +1,4 @@
-### Lenovo Project
+### Customer Project
 - XCC UEFI setting
   - Start option add Network
   - Set boot mode per request
