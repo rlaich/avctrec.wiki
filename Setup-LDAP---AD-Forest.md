@@ -1,6 +1,6 @@
-To solve issue of "Follow-up questions on AD - Lenovo XC" issue.
+To solve issue of Customer.
 
-It is required to Setup a Forest/Cross Domain AD server like the data which provided by Lenovo.
+It is required to Setup a Forest/Cross Domain AD server like the data which provided by Customer.
 
 Setup steps
 
@@ -50,11 +50,6 @@ Setup steps
 6. Finish Delegation of Control Wizard
 7. In server 1(dvadmin.travt.net), create a user admin and an Universal Group named sdc
 8. In server 2(dvprod.travt.net), create a user faye and assign MemberOf to Group sdc in dvadmin.travt.net
-
-**D. Others**
-1. Ref to SV team sharepoint wiki to finish settings
-   - https://vertivco.sharepoint.com/teams/engineering/firmware/aess/PE/TeamSV/SV%20Wiki/LDAP.aspx
-2. Ref to Hurdle test LDAP - AD LDAP server test cases to set configuration in BMC, then test connection via LDAP.
 
 [NOTE]
 1. Can't using copy VM to add Tree domain to Forest, because the SID is the same, it will be check as exist.
