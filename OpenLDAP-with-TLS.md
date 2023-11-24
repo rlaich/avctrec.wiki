@@ -70,9 +70,9 @@
    - CP4 need CA signed certificate and ca key(Import to BMC as trusted CA)
    - Transfer key format to der for CP4 import
    - **When sign certificate, common name should be set correctly** 
-     - wildcard: *.tfb.com
-     - FQDN: openldap.tfb.com
-   - [openldapcerts](https://gitlab.com/vertiv-co/its/embedded/team-space/svtesting/Lenovo-IMM3/blob/master/docs/LDAP/openldapcerts.zip)
+     - wildcard: *.test.com
+     - FQDN: openldap.test.com
+   - [openldapcerts]
      - Include 
        - rootca.key, rootca.crt
        - ldapscert_wildcard.pem, ldapskey_wildcard.pem
@@ -144,20 +144,20 @@
 
 - Test tls 1.3 by openssl command
    ```
-   openssl s_client -connect 10.162.243.204:636 -tls1_3
+   openssl s_client -connect 192.168.1.204:636 -tls1_3
    ```
-### Test LDAP connection (CP4) with CentOS(10.162.247.228)
+### Test LDAP connection (CP4) with CentOS
     
     system> ldap -a locld -b client -c cn=Manager,dc=imm,dc=avct,dc=com -g member -l description -r ou=login,dc=imm,dc=avct,dc=com -rbs disabled -s3ip 10.162.247.228 -s3pn 389  -u uid -v off -p secret -pc secret
 
 - After set LDAP configuration in BMC, connect to bmc with LDAP user (hurdle)
 
 ### Test LDAPs connection
- - Change CentOS server IPv4 IP to 10.162.243.204, than add record HOST(AAAA) openldap in tfb.com DNS server(10.162.243.203)
- - Set BMC DNS server to 10.162.243.203
+ - Change CentOS server IPv4 IP to 192.168.1.204, than add record HOST(AAAA) openldap in test.com DNS server(192.168.1.203)
+ - Set BMC DNS server to 192.168.1.203
  - Add LDAPs server configuration
    ```
-   system> ldap -s2ip openldap.tfb.com -s2pn 636
+   system> ldap -s2ip openldap.test.com -s2pn 636
    ```
  - Import rootca.der as trusted certificate by sslcfg command and enable client security in order to enable LDAPs
  - Login BMC with LDAP user hurdle
@@ -236,9 +236,9 @@ Below are old version:
    ``` 
    Because nis.ldif not support multi class, so I found rfc2307bis.ldif can support this configuration.
 
-### Export LDAP tree as ldif file from OpenSuse(10.162.243.203) 
+### Export LDAP tree as ldif file from OpenSuse(192.168.1.203) 
 
-    ldapsearch -z max -Wx -D "cn=Manager,dc=imm,dc=avct,dc=com" -b "dc=imm,dc=avct,dc=com" -H ldap://10.162.243.204 -LLL > /tmp/ldap_dump-opensuse.ldif
+    ldapsearch -z max -Wx -D "cn=Manager,dc=imm,dc=avct,dc=com" -b "dc=imm,dc=avct,dc=com" -H ldap://192.168.1.204 -LLL > /tmp/ldap_dump-opensuse.ldif
 
 ### Modify configuration to ldif file, then import to CentOS
 
@@ -247,8 +247,6 @@ Below are old version:
 
    Note: 
    - Using -z max to avoid the size limitation and the -c to go on even if the target domain already exists
-   - [ldap_dump-opensuse.ldif](https://gitlab.com/vertiv-co/its/embedded/team-space/svtesting/Lenovo-IMM3/blob/master/docs/LDAP/ldap_dump-opensuse.ldif)
-   - [ldap_dump-opensuse_mod.ldif](https://gitlab.com/vertiv-co/its/embedded/team-space/svtesting/Lenovo-IMM3/blob/master/docs/LDAP/ldap_dump-opensuse_mod.ldif)
    
 
 ### Setup service and firewall
@@ -262,10 +260,8 @@ Below are old version:
     systemctl restart rsyslog
     ```
 
-### Test LDAP connection (CP4) with CentOS(10.162.247.228)
+### Test LDAP connection (CP4) with CentOS
     
-    system> ldap -a locld -b client -c cn=Manager,dc=imm,dc=avct,dc=com -g member -l description -r ou=login,dc=imm,dc=avct,dc=com -rbs disabled -s3ip 10.162.247.228 -s3pn 389  -u uid -v off -p secret -pc secret
-
 - After set LDAP configuration in BMC, connect to bmc with LDAP user (hurdle)
 
 ### Upgrade OpenSSL, create CA key/certificates, server key/certificates
@@ -291,10 +287,10 @@ Below are old version:
    - CP4 need CA signed certificate and ca key(Import to BMC as trusted CA)
    - Transfer key format to der for CP4 import
    - When sign certificate, common name should be set correctly 
-     - wildcard: *.tfb.com
-     - FQDN: openldap.tfb.com
-   - [rootca.crt](https://gitlab.com/vertiv-co/its/embedded/team-space/svtesting/Lenovo-IMM3/blob/master/docs/LDAP/rootca.crt)
-   - [rootca.der](https://gitlab.com/vertiv-co/its/embedded/team-space/svtesting/Lenovo-IMM3/blob/master/docs/LDAP/rootca.der)
+     - wildcard: *.test.com
+     - FQDN: openldap.test.com
+   - [rootca.crt]
+   - [rootca.der]
 
 ### Setup server certificate configurations and firewalls
  - Setup server certificate configurations
@@ -310,8 +306,8 @@ Below are old version:
    slaptest -u            # test modified configuration is good or not
    ```
    Note:
-   - [certs.ldif](https://gitlab.com/vertiv-co/its/embedded/team-space/svtesting/Lenovo-IMM3/blob/master/docs/LDAP/certs.ldif)
-   - [key.ldif](https://gitlab.com/vertiv-co/its/embedded/team-space/svtesting/Lenovo-IMM3/blob/master/docs/LDAP/key.ldif)
+   - [certs.ldif]
+   - [key.ldif]
    - Modify certificate and key in once may cause configuration bad, as a result I modified them separately. 
  - Add firewall rule
    ```
@@ -328,11 +324,11 @@ Below are old version:
    netstat -tunlp | grep slapd              # Check 636 port is listened
    ```
 ### Test LDAPs connection
- - Change CentOS server IPv4 IP to 10.162.243.204, than add record HOST(AAAA) openldap in tfb.com DNS server(10.162.243.203)
- - Set BMC DNS server to 10.162.243.203
+ - Change CentOS server IPv4 IP to 192.168.1.204, than add record HOST(AAAA) openldap in test.com DNS server(192.168.1.203)
+ - Set BMC DNS server to 192.168.1.203
  - Add LDAPs server configuration
    ```
-   system> ldap -s2ip openldap.tfb.com -s2pn 636
+   system> ldap -s2ip openldap.test.com -s2pn 636
    ```
  - Import **rootca.der** as trusted certificate by sslcfg command and enable client security in order to enable LDAPs
  - Login BMC with LDAP user hurdle
