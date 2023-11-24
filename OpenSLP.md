@@ -2,7 +2,7 @@
 
 ## Purpose
 
-To support slp protocol test in SV_Framework hurdle test
+To support slp protocol test for function test
 
 ## Command
 
