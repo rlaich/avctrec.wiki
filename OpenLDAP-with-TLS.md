@@ -146,9 +146,8 @@
    ```
    openssl s_client -connect 192.168.1.204:636 -tls1_3
    ```
-### Test LDAP connection (CP4) with CentOS
+### Test LDAP connection with CentOS
     
-    system> ldap -a locld -b client -c cn=Manager,dc=imm,dc=avct,dc=com -g member -l description -r ou=login,dc=imm,dc=avct,dc=com -rbs disabled -s3ip 10.162.247.228 -s3pn 389  -u uid -v off -p secret -pc secret
 
 - After set LDAP configuration in BMC, connect to bmc with LDAP user (hurdle)
 
@@ -156,9 +155,6 @@
  - Change CentOS server IPv4 IP to 192.168.1.204, than add record HOST(AAAA) openldap in test.com DNS server(192.168.1.203)
  - Set BMC DNS server to 192.168.1.203
  - Add LDAPs server configuration
-   ```
-   system> ldap -s2ip openldap.test.com -s2pn 636
-   ```
  - Import rootca.der as trusted certificate by sslcfg command and enable client security in order to enable LDAPs
  - Login BMC with LDAP user hurdle
 
@@ -327,9 +323,6 @@ Below are old version:
  - Change CentOS server IPv4 IP to 192.168.1.204, than add record HOST(AAAA) openldap in test.com DNS server(192.168.1.203)
  - Set BMC DNS server to 192.168.1.203
  - Add LDAPs server configuration
-   ```
-   system> ldap -s2ip openldap.test.com -s2pn 636
-   ```
  - Import **rootca.der** as trusted certificate by sslcfg command and enable client security in order to enable LDAPs
  - Login BMC with LDAP user hurdle
 
