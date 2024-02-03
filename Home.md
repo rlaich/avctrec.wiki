@@ -1,6 +1,7 @@
 Welcome to the avctrec wiki!
 
 ## Ubuntu Server
+  - [[Install Ubuntu with manual partitioning]]
   - [[Configure after install Ubuntu Server]]
 
 ## Docker
