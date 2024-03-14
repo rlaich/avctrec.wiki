@@ -7,16 +7,17 @@
 
 # Partition
 ## Required partition
+   [note] add 1 MB size at 1st partition
 
 ### boot partition 
     mount point: /boot
     Type: primary (need confirmed)
     Start: Beginning
-    Size: 500 MB or larger
+    Size: 512 MB or larger
 
 ### efi partition
     Type: efi
-    Size: Recomand 500 MB or larger
+    Size: Recomand 512 MB or larger
 
 ### swap partition
     Type: swap
@@ -26,7 +27,7 @@
     mount point: / or /root
     Type: primary
     Start: Beginning
-    Size : 20 GB/20000 MB
+    Size : 200 GB/204800 MB
 
 ### Home partition
     mount point: /home
