@@ -22,3 +22,6 @@ Welcome to the avctrec wiki!
   - [[PXEBoot]]
   - [[Multi version OpenSSL]]
   - [[OpenSLP]]
+
+## Manufacturer documentation
+  - [[Lenovo]]
