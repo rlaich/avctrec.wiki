@@ -11,6 +11,9 @@ Welcome to the avctrec wiki!
   - [[Docker build and Docker commit]]
   - [[Docker CPU Memory usage limit]]
 
+## VMWare Player
+  - [[Install on Ubuntu]]
+
 ## Oauth2
   - [[Oauth2 study]]
 
