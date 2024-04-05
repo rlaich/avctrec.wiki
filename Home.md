@@ -3,6 +3,7 @@ Welcome to the avctrec wiki!
 ## Ubuntu Server
   - [[Install Ubuntu with manual partitioning]]
   - [[Configure after install Ubuntu Server]]
+  - [[Install Chinese (Chewing) input]]
 
 ## Docker
   - [[Docker install]]
