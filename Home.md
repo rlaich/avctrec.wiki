@@ -12,7 +12,7 @@ Welcome to the avctrec wiki!
   - [[Docker CPU Memory usage limit]]
 
 ## VMWare Player
-  - [[Install on Ubuntu]]
+  - [[Install VMware Player on Linux]]
 
 ## Oauth2
   - [[Oauth2 study]]
