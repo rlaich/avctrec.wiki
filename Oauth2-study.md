@@ -89,16 +89,6 @@ openssl dgst -sha256 -verify pubkey.pem -signature sign.sha256 tmp_data
 
 ```
 
-## Z51 test note
-- Test version : Z51 2.21.0 (release version)
-  - This version didn't contain lib/plugin for UT/fakebackend
-  - Implemented component is OauthHandler.
-- Test case : 
-  - Test Z51 can handel Authorization header for Oauth 2.0 protocol then pass to handler and backend
-  - Because Z51 didn't provide backend, it required fake backend to test.
-    - fakeOauthBackend.py
-      - To run fakebackend 
-    - Run fake backend need disabled OauthHandler.
 
 ## Work test note
 - Schema : AccountService.v1_10_0.json
