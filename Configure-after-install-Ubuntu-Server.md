@@ -7,10 +7,15 @@
 ### Install desktop
 
     sudo apt-get install -y ubuntu-desktop
+    sudo apt install xrdp xfce4 xfce4-goodies -y //light desktop
 
 ### Install remote desktop service
 
     apt-get install -y xrdp
+
+### Set default desktop environment of xrdp
+
+    echo "startxfce4" > ~/.xsession
 
 ### Restart OS
 
